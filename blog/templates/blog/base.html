@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block titulo %}Mi Blog{% endblock %}</title>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'inicio' %}">Inicio</a> |
+        <a href="{% url 'crear_autor' %}">Crear Autor</a> |
+        <a href="{% url 'crear_categoria' %}">Crear Categoría</a> |
+        <a href="{% url 'crear_post' %}">Crear Post</a> |
+        <a href="{% url 'buscar_post' %}">Buscar Post</a>
+    </nav>
+    <hr>
+    {% block contenido %}
+    {% endblock %}
+</body>
+</html>
