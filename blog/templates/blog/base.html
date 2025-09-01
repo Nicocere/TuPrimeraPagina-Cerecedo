@@ -1,19 +1,33 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <title>{% block titulo %}Mi Blog{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'blog/styles.css' %}">
+
 </head>
-<body>
-    <nav>
-        <a href="{% url 'inicio' %}">Inicio</a> |
-        <a href="{% url 'crear_autor' %}">Crear Autor</a> |
-        <a href="{% url 'crear_categoria' %}">Crear Categoría</a> |
-        <a href="{% url 'crear_post' %}">Crear Post</a> |
-        <a href="{% url 'buscar_post' %}">Buscar Post</a>
+
+<body>    <nav>
+        <a href="{% url 'home' %}">Inicio</a> |
+        <a href="{% url 'blog:crear_autor' %}">Crear Autor</a> |
+        <a href="{% url 'blog:crear_categoria' %}">Crear Categoría</a> |
+        <a href="{% url 'pages:create' %}">Crear Post</a> |
+        <a href="{% url 'blog:buscar' %}">Buscar Post</a> |
+        {% if user.is_authenticated %}
+            <a href="{% url 'messenger:inbox' %}">📥 Mensajes</a> |
+            <a href="{% url 'messenger:send_message' %}">✉️ Enviar</a> |
+            <span>Hola, {{ user.username }}!</span> |
+            <a href="{% url 'login:logout' %}">Cerrar Sesión</a>
+        {% else %}
+            <a href="{% url 'login:login' %}">Iniciar Sesión</a> |
+            <a href="{% url 'login:register' %}">Registrarse</a>
+        {% endif %}
     </nav>
     <hr>
     {% block contenido %}
     {% endblock %}
 </body>
+
 </html>

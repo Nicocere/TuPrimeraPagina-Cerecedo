@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Eliminar Página{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h3 class="mb-0">
+                        <i class="fas fa-trash"></i> Confirmar Eliminación
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning" role="alert">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <strong>¡Atención!</strong> Esta acción no se puede deshacer.
+                    </div>
+                    
+                    <div class="mb-3">
+                        <h5>¿Estás seguro de que deseas eliminar esta página?</h5>
+                        <hr>
+                        <div class="post-preview bg-light p-3 rounded">
+                            <h6 class="text-primary">{{ post.titulo }}</h6>
+                            {% if post.subtitulo %}
+                                <p class="text-muted mb-2">{{ post.subtitulo }}</p>
+                            {% endif %}
+                            {% if post.imagen %}
+                                <img src="{{ post.imagen.url }}" alt="{{ post.titulo }}" 
+                                     class="img-thumbnail mb-2" style="max-width: 150px;">
+                            {% endif %}
+                            <small class="text-muted">
+                                <i class="fas fa-calendar"></i> Creada: {{ post.fecha_creacion|date:"d/m/Y" }}
+                                {% if post.categoria %}
+                                    | <i class="fas fa-folder"></i> {{ post.categoria.nombre }}
+                                {% endif %}
+                            </small>
+                        </div>
+                    </div>
+
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="d-flex justify-content-between">
+                            <a href="{% url 'pages:detail' post.pk %}" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left"></i> Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-danger">
+                                <i class="fas fa-trash"></i> Sí, Eliminar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

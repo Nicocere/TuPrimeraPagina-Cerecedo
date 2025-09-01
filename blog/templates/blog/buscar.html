@@ -1,22 +1,110 @@
-{% extends "blog/base.html" %}
+{% extends "base.html" %}
+{% load static %}
 
-{% block titulo %}Buscar Post{% endblock %}
+{% block title %}Buscar Páginas{% endblock %}
 
-{% block contenido %}
-<h2>Buscar Post por título</h2>
-<form method="get">
-    {{ form.as_p }}
-    <button type="submit">Buscar</button>
-</form>
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-info text-white">
+                    <h3 class="mb-0">
+                        <i class="fas fa-search"></i> Buscar Páginas
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <form method="get">
+                        <div class="input-group mb-3">
+                            {{ form.busqueda }}
+                            <button class="btn btn-info" type="submit">
+                                <i class="fas fa-search"></i> Buscar
+                            </button>
+                        </div>
+                        {% if form.busqueda.errors %}
+                            <div class="text-danger">
+                                {{ form.busqueda.errors }}
+                            </div>
+                        {% endif %}
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
 
-{% if resultados %}
-    <h3>Resultados:</h3>
-    <ul>
-    {% for post in resultados %}
-        <li><strong>{{ post.titulo }}</strong> — Autor: {{ post.autor.nombre }} — Categoría: {{ post.categoria.nombre }}</li>
-    {% empty %}
-        <li>No se encontraron resultados.</li>
-    {% endfor %}
-    </ul>
-{% endif %}
+    {% if query %}
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4>
+                        Resultados para: <span class="text-primary">"{{ query }}"</span>
+                    </h4>
+                    <small class="text-muted">
+                        {{ resultados.count }} resultado{{ resultados.count|pluralize }}
+                    </small>
+                </div>
+
+                {% if resultados %}
+                    <div class="row">
+                        {% for post in resultados %}
+                            <div class="col-md-6 col-lg-4 mb-4">
+                                <div class="card h-100 shadow-sm">
+                                    {% if post.imagen %}
+                                        <img src="{{ post.imagen.url }}" class="card-img-top" alt="{{ post.titulo }}" 
+                                             style="height: 200px; object-fit: cover;">
+                                    {% else %}
+                                        <div class="card-img-top bg-light d-flex align-items-center justify-content-center" 
+                                             style="height: 200px;">
+                                            <i class="fas fa-file-alt fa-3x text-muted"></i>
+                                        </div>
+                                    {% endif %}
+                                    
+                                    <div class="card-body d-flex flex-column">
+                                        <h5 class="card-title">{{ post.titulo }}</h5>
+                                        {% if post.subtitulo %}
+                                            <p class="card-text text-muted">{{ post.subtitulo }}</p>
+                                        {% endif %}
+                                          <div class="mt-auto">
+                                            <small class="text-muted">
+                                                <i class="fas fa-user"></i> {{ post.autor.nombre }}
+                                                <br>
+                                                <i class="fas fa-calendar"></i> {{ post.fecha_creacion|date:"d/m/Y" }}
+                                                {% if post.categoria %}
+                                                    <br>
+                                                    <i class="fas fa-folder"></i> {{ post.categoria.nombre }}
+                                                {% endif %}
+                                            </small>
+                                            <div class="mt-2">
+                                                <a href="{% url 'pages:detail' post.pk %}" class="btn btn-primary btn-sm">
+                                                    Ver Página <i class="fas fa-arrow-right"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-search fa-4x text-muted mb-3"></i>
+                        <h5 class="text-muted">No se encontraron resultados</h5>
+                        <p class="text-muted">Intenta con otros términos de búsqueda.</p>
+                        <a href="{% url 'pages:list' %}" class="btn btn-outline-primary">
+                            <i class="fas fa-file-alt"></i> Ver Todas las Páginas
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    {% else %}
+        <div class="row mt-5">
+            <div class="col-12 text-center">
+                <i class="fas fa-search fa-4x text-muted mb-3"></i>
+                <h4 class="text-muted">¿Qué estás buscando?</h4>
+                <p class="text-muted">Usa el formulario de arriba para buscar páginas por título o contenido.</p>
+            </div>
+        </div>
+    {% endif %}
+</div>
 {% endblock %}

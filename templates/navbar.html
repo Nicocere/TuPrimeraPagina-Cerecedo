@@ -1,0 +1,106 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="{% url 'home' %}">
+      <i class="fas fa-blog"></i> Mi Blog
+    </a>
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'home' %}">
+            <i class="fas fa-home"></i> Inicio
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'pages:list' %}">
+            <i class="fas fa-file-alt"></i> Páginas
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'blog:buscar' %}">
+            <i class="fas fa-search"></i> Buscar
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'about' %}">
+            <i class="fas fa-info-circle"></i> Acerca de
+          </a>
+        </li>
+        {% if user.is_authenticated %}
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'messenger:inbox' %}">
+            <i class="fas fa-envelope"></i> Mensajes
+          </a>
+        </li>
+        {% endif %}
+      </ul>
+      
+      <ul class="navbar-nav">
+        {% if user.is_authenticated %}
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+              {% if user.perfil.avatar %}
+                <img src="{{ user.perfil.avatar.url }}" alt="Avatar" 
+                     class="rounded-circle me-1" style="width: 25px; height: 25px; object-fit: cover;">
+              {% else %}
+                <i class="fas fa-user-circle"></i>
+              {% endif %}
+              {{ user.get_full_name|default:user.username }}
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li>
+                <a class="dropdown-item" href="{% url 'accounts:perfil' %}">
+                  <i class="fas fa-user"></i> Mi Perfil
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="{% url 'pages:create' %}">
+                  <i class="fas fa-plus"></i> Nueva Página
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="{% url 'accounts:editar_perfil' %}">
+                  <i class="fas fa-edit"></i> Editar Perfil
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="{% url 'accounts:cambiar_password' %}">
+                  <i class="fas fa-lock"></i> Cambiar Contraseña
+                </a>
+              </li>
+              <li><hr class="dropdown-divider"></li>
+              {% if user.is_staff %}
+              <li>
+                <a class="dropdown-item" href="/admin/" target="_blank">
+                  <i class="fas fa-cog"></i> Admin Panel
+                </a>
+              </li>
+              <li><hr class="dropdown-divider"></li>
+              {% endif %}
+              <li>
+                <a class="dropdown-item" href="{% url 'login:logout' %}">
+                  <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                </a>
+              </li>
+            </ul>
+          </li>
+        {% else %}
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'login:login' %}">
+              <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'login:register' %}">
+              <i class="fas fa-user-plus"></i> Registrarse
+            </a>
+          </li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>

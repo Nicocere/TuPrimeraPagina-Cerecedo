@@ -1,0 +1,75 @@
+{% extends 'blog/base.html' %}
+
+{% block titulo %}Bandeja de Entrada{% endblock %}
+
+{% block contenido %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-12">
+            <h2>📥 Bandeja de Entrada</h2>
+            
+            {% if mensajes_no_leidos > 0 %}
+                <div class="alert alert-info">
+                    Tienes {{ mensajes_no_leidos }} mensaje{{ mensajes_no_leidos|pluralize }} sin leer.
+                </div>
+            {% endif %}
+            
+            <div class="mb-3">
+                <a href="{% url 'messenger:send_message' %}" class="btn btn-primary">
+                    ✉️ Enviar Nuevo Mensaje
+                </a>
+                <a href="{% url 'messenger:sent_messages' %}" class="btn btn-secondary">
+                    📤 Mensajes Enviados
+                </a>
+            </div>
+
+            {% if mensajes %}
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Estado</th>
+                                <th>De</th>
+                                <th>Asunto</th>
+                                <th>Fecha</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for mensaje in mensajes %}
+                                <tr {% if not mensaje.leido %}class="table-warning"{% endif %}>
+                                    <td>
+                                        {% if mensaje.leido %}
+                                            <span class="badge bg-success">Leído</span>
+                                        {% else %}
+                                            <span class="badge bg-warning">No leído</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ mensaje.remitente.username }}</td>
+                                    <td>
+                                        <a href="{% url 'messenger:message_detail' mensaje.pk %}" 
+                                           class="text-decoration-none">
+                                            {{ mensaje.asunto|truncatechars:50 }}
+                                        </a>
+                                    </td>
+                                    <td>{{ mensaje.fecha_envio|date:"d/m/Y H:i" }}</td>
+                                    <td>
+                                        <a href="{% url 'messenger:message_detail' mensaje.pk %}" 
+                                           class="btn btn-sm btn-outline-primary">
+                                            Ver
+                                        </a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="alert alert-info">
+                    <h4>📭 No tienes mensajes</h4>
+                    <p>Tu bandeja de entrada está vacía. ¿Por qué no <a href="{% url 'messenger:send_message' %}">envías un mensaje</a>?</p>
+                </div>
+            {% endif %}
+        </div>    </div>
+</div>
+{% endblock %}

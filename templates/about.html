@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Acerca de{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-info text-white">
+                    <h2 class="mb-0">
+                        <i class="fas fa-info-circle"></i> Acerca de Mi Blog
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <p class="lead">
+                        Bienvenido a nuestro blog, una plataforma completa para compartir conocimiento e ideas.
+                    </p>
+                    
+                    <h4>¿Qué puedes hacer aquí?</h4>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-edit text-primary"></i> Crear y publicar páginas con contenido rico</li>
+                        <li><i class="fas fa-image text-success"></i> Subir imágenes para acompañar tus publicaciones</li>
+                        <li><i class="fas fa-search text-info"></i> Buscar contenido de tu interés</li>
+                        <li><i class="fas fa-user text-warning"></i> Personalizar tu perfil de usuario</li>
+                        <li><i class="fas fa-envelope text-danger"></i> Enviar mensajes a otros usuarios</li>
+                    </ul>
+                    
+                    <h4>Tecnologías utilizadas</h4>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul>
+                                <li>Django 5.2.4</li>
+                                <li>Python 3.13</li>
+                                <li>Bootstrap 5</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul>
+                                <li>CKEditor para edición rica</li>
+                                <li>Pillow para manejo de imágenes</li>
+                                <li>SQLite como base de datos</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <a href="{% url 'home' %}" class="btn btn-primary">
+                            <i class="fas fa-home"></i> Volver al Inicio
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

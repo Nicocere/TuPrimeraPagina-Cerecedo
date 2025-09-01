@@ -1,0 +1,57 @@
+{% extends 'blog/base.html' %}
+
+{% block titulo %}Mensajes Enviados{% endblock %}
+
+{% block contenido %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-12">
+            <h2>📤 Mensajes Enviados</h2>
+            
+            <div class="mb-3">
+                <a href="{% url 'messenger:inbox' %}" class="btn btn-secondary">
+                    📥 Bandeja de Entrada
+                </a>
+                <a href="{% url 'messenger:send_message' %}" class="btn btn-primary">
+                    ✉️ Enviar Nuevo Mensaje
+                </a>
+            </div>
+
+            {% if mensajes %}
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Para</th>
+                                <th>Asunto</th>
+                                <th>Fecha</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for mensaje in mensajes %}
+                                <tr>
+                                    <td>{{ mensaje.destinatario.username }}</td>
+                                    <td>{{ mensaje.asunto|truncatechars:50 }}</td>
+                                    <td>{{ mensaje.fecha_envio|date:"d/m/Y H:i" }}</td>
+                                    <td>
+                                        {% if mensaje.leido %}
+                                            <span class="badge bg-success">Leído</span>
+                                        {% else %}
+                                            <span class="badge bg-secondary">No leído</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="alert alert-info">
+                    <h4>📭 No has enviado mensajes</h4>
+                    <p>Aún no has enviado ningún mensaje. <a href="{% url 'messenger:send_message' %}">¡Envía tu primer mensaje!</a></p>
+                </div>
+            {% endif %}
+        </div>    </div>
+</div>
+{% endblock %}

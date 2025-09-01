@@ -1,0 +1,61 @@
+{% extends 'blog/base.html' %}
+
+{% block titulo %}{{ mensaje.asunto }}{% endblock %}
+
+{% block contenido %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card">
+                <div class="card-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h3>📧 {{ mensaje.asunto }}</h3>
+                        {% if mensaje.leido %}
+                            <span class="badge bg-success">Leído</span>
+                        {% else %}
+                            <span class="badge bg-warning">Recién leído</span>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <strong>De:</strong> {{ mensaje.remitente.first_name }} {{ mensaje.remitente.last_name }}
+                            ({{ mensaje.remitente.username }})
+                        </div>
+                        <div class="col-md-6 text-md-end">
+                            <strong>Fecha:</strong> {{ mensaje.fecha_envio|date:"d/m/Y H:i" }}
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <div class="message-content">
+                        <p style="white-space: pre-wrap;">{{ mensaje.contenido }}</p>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="d-flex gap-2">
+                        <a href="{% url 'messenger:inbox' %}" class="btn btn-secondary">
+                            ← Volver a Bandeja de Entrada
+                        </a>
+                        <a href="{% url 'messenger:send_message' %}" class="btn btn-primary">
+                            ↩️ Responder
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.message-content {
+    min-height: 200px;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: 5px;
+    border-left: 4px solid #007bff;
+}
+</style>
+{% endblock %}

@@ -1,130 +1,75 @@
-# TuPrimeraPaginaCerecedo
+# Django Blog - Proyecto Final
 
-Proyecto desarrollado con Django como entrega académica para el curso "Tu Primera Página Web con Django".
+## Descripción General
 
----
+Este proyecto es un blog completo desarrollado con Django, que permite a los usuarios:
+- Registrarse, iniciar sesión y cerrar sesión
+- Crear, editar, eliminar y ver publicaciones (posts/páginas)
+- Buscar publicaciones por título o contenido
+- Gestionar su perfil (avatar, biografía, datos personales, cambio de contraseña)
+- Enviar y recibir mensajes privados entre usuarios
+- Panel de administración para gestión total del sitio
 
-## 📚 Descripción General
+## Funcionalidades Principales
 
-Este sitio web es un blog sencillo que permite gestionar autores, categorías y publicaciones. Además, incluye un buscador de posts por título. El objetivo es servir como introducción práctica al desarrollo web con Django, aplicando el patrón MVT (Modelo - Vista - Template).
+- **CRUD de Posts**: Crear, leer, actualizar y eliminar publicaciones con editor enriquecido (CKEditor) e imágenes.
+- **Autenticación**: Registro, login, logout y recuperación de contraseña.
+- **Perfiles de Usuario**: Avatar, biografía, fecha de nacimiento, sitio web, ubicación, estadísticas personales.
+- **Mensajería**: Sistema de mensajes privados entre usuarios registrados.
+- **Buscador**: Búsqueda avanzada de publicaciones por título y subtítulo.
+- **Panel de Administración**: Gestión total de usuarios, posts, categorías y mensajes.
+- **Responsive**: Interfaz moderna y adaptable con Bootstrap 5.
 
----
+## Usuario Super Admin
 
-## 🚀 Funcionalidades Principales
+- **Usuario:** Nicocere
+- **Contraseña:** 123Nico456
+- Este usuario tiene permisos de superusuario y puede acceder a /admin para gestionar todo el sistema, incluyendo la eliminación de cualquier usuario.
 
-- Creación y gestión de autores
-- Creación y gestión de categorías
-- Publicación de posts
-- Búsqueda de posts por título
-- Navegación intuitiva entre secciones
+## Instalación y Ejecución
 
----
-
-## 🏗️ Estructura del Proyecto
-
-El proyecto implementa:
-
-- Herencia de plantillas HTML
-- Tres modelos principales: `Autor`, `Categoria` y `Post`
-- Formularios para la inserción de datos en cada modelo
-- Formulario de búsqueda de posts
-- Base de datos SQLite3 incluida
-- URLs organizadas para cada funcionalidad
-
----
-
-## 🗂️ Modelos
-
-```python
-class Autor(models.Model):
-    nombre = models.CharField(max_length=100)
-    email = models.EmailField()
-
-class Categoria(models.Model):
-    nombre = models.CharField(max_length=50)
-
-class Post(models.Model):
-    titulo = models.CharField(max_length=200)
-    contenido = models.TextField()
-    fecha_creacion = models.DateField(auto_now_add=True)
-    autor = models.ForeignKey(Autor, on_delete=models.CASCADE)
-    categoria = models.ForeignKey(Categoria, on_delete=models.SET_NULL, null=True)
-```
-
----
-
-## ⚙️ Instalación y Puesta en Marcha
-
-1. **Clonar el repositorio:**
+1. Clona el repositorio:
    ```bash
-   git clone https://github.com/TU_USUARIO/TuPrimeraPaginaCerecedo.git
-   cd TuPrimeraPaginaCerecedo
+   git clone <URL-del-repo>
+   cd pythonDjango
    ```
-
-2. **Crear y activar un entorno virtual (recomendado):**
+2. Crea y activa el entorno virtual:
    ```bash
    python -m venv env
-   source env/Scripts/activate      # (Windows - Git Bash)
+   source env/Scripts/activate  # En Windows
    # o
-   env\Scripts\activate.bat         # (Windows - CMD)
+   source env/bin/activate      # En Linux/Mac
    ```
-
-3. **Instalar dependencias:**
+3. Instala las dependencias:
    ```bash
    pip install -r requirements.txt
    ```
-
-4. **Aplicar migraciones:**
+4. Aplica migraciones y ejecuta el servidor:
    ```bash
-   python manage.py makemigrations
    python manage.py migrate
-   ```
-
-5. **Iniciar el servidor de desarrollo:**
-   ```bash
    python manage.py runserver
    ```
+5. Accede a http://127.0.0.1:8000/
 
-6. **Acceder a la aplicación:**
-   Abre tu navegador y visita: [http://127.0.0.1:8000/](http://127.0.0.1:8000/)
+## Estructura del Proyecto
 
----
+- **accounts/**: Gestión de usuarios y perfiles
+- **blog/**: Publicaciones, categorías y autores
+- **messenger/**: Mensajería interna
+- **templates/**: Plantillas HTML
+- **static/**: Archivos estáticos (CSS, imágenes)
 
-## 🌐 Navegación y URLs
+## Requisitos Técnicos
+- Python 3.13+
+- Django 5.2+
+- django-ckeditor
+- Pillow
 
-| Funcionalidad    | URL           |
-| ---------------- | ------------- |
-| Página principal | `/`           |
-| Crear Autor      | `/autor/`     |
-| Crear Categoría  | `/categoria/` |
-| Crear Post       | `/post/`      |
-| Buscar Post      | `/buscar/`    |
-
----
-
-## 📝 Estructura de Templates
-
-El sistema utiliza herencia de plantillas para mantener un diseño coherente y facilitar la extensión de funcionalidades:
-
-- `base.html` → Plantilla base común
-- `index.html` → Página principal
-- `formulario.html` → Formularios de creación
-- `buscar.html` → Buscador de posts
+## Notas
+- El sistema está listo para usarse localmente.
+- El usuario superadmin puede crear, editar y eliminar cualquier usuario o contenido.
+- Para crear más superusuarios, usa: `python manage.py createsuperuser`
 
 ---
 
-## 📌 Detalles Técnicos
-
-- Los modelos están relacionados mediante claves foráneas.
-- El buscador permite filtrar posts por coincidencias parciales en el título.
-- Se utiliza SQLite3 como base de datos por defecto.
-- El diseño es simple y funcional, sin CSS externo para facilitar la comprensión del código.
-
----
-
-## 👤 Autor
-
-Nicolás Cerecedo  
-GitHub: [Nicocere](https://github.com/Nicocere)
-
-Este proyecto forma parte de la entrega académica del curso de Python con Django.
+¡Listo para usar y presentar!

@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Mi Perfil{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card shadow">
+                <div class="card-body text-center">
+                    {% if user.perfil.avatar %}
+                        <img src="{{ user.perfil.avatar.url }}" alt="Avatar" 
+                             class="rounded-circle mb-3" style="width: 150px; height: 150px; object-fit: cover;">
+                    {% else %}
+                        <div class="rounded-circle bg-secondary mx-auto mb-3 d-flex align-items-center justify-content-center" 
+                             style="width: 150px; height: 150px;">
+                            <i class="fas fa-user fa-4x text-white"></i>
+                        </div>
+                    {% endif %}
+                    <h4>{{ user.get_full_name|default:user.username }}</h4>
+                    <p class="text-muted">@{{ user.username }}</p>
+                    
+                    {% if user.perfil.biografía %}
+                        <p class="text-center">{{ user.perfil.biografía }}</p>
+                    {% endif %}
+                    
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'accounts:editar_perfil' %}" class="btn btn-primary">
+                            <i class="fas fa-edit"></i> Editar Perfil
+                        </a>
+                        <a href="{% url 'accounts:cambiar_password' %}" class="btn btn-outline-secondary">
+                            <i class="fas fa-lock"></i> Cambiar Contraseña
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-info-circle"></i> Información Personal
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label text-muted">Nombre de Usuario:</label>
+                                <p class="mb-1">{{ user.username }}</p>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label text-muted">Nombre:</label>
+                                <p class="mb-1">{{ user.first_name|default:"No especificado" }}</p>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label text-muted">Apellido:</label>
+                                <p class="mb-1">{{ user.last_name|default:"No especificado" }}</p>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label text-muted">Email:</label>
+                                <p class="mb-1">{{ user.email|default:"No especificado" }}</p>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            {% if user.perfil.fecha_nacimiento %}
+                            <div class="mb-3">
+                                <label class="form-label text-muted">Fecha de Nacimiento:</label>
+                                <p class="mb-1">{{ user.perfil.fecha_nacimiento|date:"d/m/Y" }}</p>
+                            </div>
+                            {% endif %}
+                            
+                            {% if user.perfil.ubicacion %}
+                            <div class="mb-3">
+                                <label class="form-label text-muted">Ubicación:</label>
+                                <p class="mb-1">{{ user.perfil.ubicacion }}</p>
+                            </div>
+                            {% endif %}
+                            
+                            {% if user.perfil.website %}
+                            <div class="mb-3">
+                                <label class="form-label text-muted">Sitio Web:</label>
+                                <p class="mb-1">
+                                    <a href="{{ user.perfil.website }}" target="_blank" class="text-decoration-none">
+                                        {{ user.perfil.website }}
+                                        <i class="fas fa-external-link-alt fa-sm"></i>
+                                    </a>
+                                </p>
+                            </div>
+                            {% endif %}
+                            
+                            <div class="mb-3">
+                                <label class="form-label text-muted">Miembro desde:</label>
+                                <p class="mb-1">{{ user.date_joined|date:"d/m/Y" }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Estadísticas del usuario -->
+            <div class="card shadow mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-chart-bar"></i> Mis Estadísticas
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-md-4">
+                            <div class="p-3">
+                                <h3 class="text-primary">{{ user.post_set.count }}</h3>
+                                <p class="text-muted mb-0">Páginas Creadas</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="p-3">
+                                <h3 class="text-success">{{ user.post_set.filter.count }}</h3>
+                                <p class="text-muted mb-0">Páginas Activas</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="p-3">
+                                <h3 class="text-info">{{ user.date_joined|timesince }}</h3>
+                                <p class="text-muted mb-0">Tiempo Activo</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
